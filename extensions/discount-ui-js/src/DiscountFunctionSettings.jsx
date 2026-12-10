@@ -24,6 +24,7 @@ function App() {
     triggerProducts: [],
     gift: null,
     triggerPercentage: "1",
+    excludedProducts: [],
   };
 
   if (savedField?.value) {
@@ -53,6 +54,10 @@ function App() {
             }
           : null,
         triggerPercentage: String(saved.triggerPercentage ?? "1"),
+        excludedProducts: (saved.excludedProductIds ?? []).map((id, index) => ({
+          id,
+          title: saved.excludedProductTitles?.[index] ?? id,
+        })),
       };
     } catch (error) {
       console.error("Error loading configuration:", error);
@@ -70,6 +75,9 @@ function App() {
   const [triggerPercentage, setTriggerPercentage] = useState(
     initial.triggerPercentage
   );
+  const [excludedProducts, setExcludedProducts] = useState(
+    initial.excludedProducts
+  );
   const [status, setStatus] = useState("");
 
   // Read the selection whichever shape the picker returns
@@ -85,6 +93,20 @@ function App() {
     const selection = readSelection(result);
     if (!selection || selection.length === 0) return;
     setTriggerProducts(
+      selection.map((product) => ({ id: product.id, title: product.title }))
+    );
+    setStatus("");
+  }
+
+  async function pickExcludedProducts() {
+    const result = await shopify.resourcePicker({
+      type: "product",
+      multiple: true,
+      selectionIds: excludedProducts.map((product) => ({ id: product.id })),
+    });
+    const selection = readSelection(result);
+    if (!selection) return;
+    setExcludedProducts(
       selection.map((product) => ({ id: product.id, title: product.title }))
     );
     setStatus("");
@@ -126,6 +148,8 @@ function App() {
       mode,
       minimumSubtotal: subtotal,
       minimumQuantity: quantity,
+      excludedProductIds: excludedProducts.map((product) => product.id),
+      excludedProductTitles: excludedProducts.map((product) => product.title),
     };
 
     if (mode === "free_gift") {
@@ -207,6 +231,7 @@ function App() {
     setTriggerProducts(initial.triggerProducts);
     setGift(initial.gift);
     setTriggerPercentage(initial.triggerPercentage);
+    setExcludedProducts(initial.excludedProducts);
     setStatus("");
   }
 
@@ -331,6 +356,20 @@ function App() {
               setStatus("");
             }}
           />
+        </s-stack>
+      </s-section>
+
+      <s-section heading="Exclusions">
+        <s-stack gap="small">
+          <s-text type="strong">Excluded products</s-text>
+          <s-text>
+            {excludedProducts.length > 0
+              ? excludedProducts.map((product) => product.title).join(", ")
+              : "None selected"}
+          </s-text>
+          <s-button onClick={pickExcludedProducts}>
+            Select products to exclude
+          </s-button>
         </s-stack>
       </s-section>
 
