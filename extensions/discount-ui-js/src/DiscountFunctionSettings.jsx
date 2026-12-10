@@ -7,11 +7,13 @@ export default async () => {
 };
 
 function App() {
-  const metafieldKey = "function-configuration";
+  // New key is written; the old key is still read so existing discounts keep working
+  const metafieldKey = "discount-config";
+  const legacyMetafieldKey = "function-configuration";
 
-  const savedField = shopify.data.metafields?.find(
-    (field) => field.key === metafieldKey
-  );
+  const savedField =
+    shopify.data.metafields?.find((field) => field.key === metafieldKey) ??
+    shopify.data.metafields?.find((field) => field.key === legacyMetafieldKey);
 
   // Defaults (these keep the existing quiz discount behavior)
   let initial = {

@@ -10,7 +10,10 @@ export function cartLinesDiscountsGenerateRun(input) {
     return NO_OPERATIONS;
   }
 
-  const config = input.discount.metafield?.jsonValue ?? {};
+  const config =
+    input.discount.metafield?.jsonValue ??
+    input.discount.legacyMetafield?.jsonValue ??
+    {};
 
   if (config.mode === 'free_gift') {
     return freeGiftDiscount(input, config);

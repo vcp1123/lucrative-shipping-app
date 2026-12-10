@@ -85,3 +85,10 @@ name = "Discount Function Configuration"
 admin = "merchant_read_write"
 storefront = "none"
 
+[discount.metafields.app.discount-config]
+type = "json"
+name = "Discount Config"
+
+[discount.metafields.app.discount-config.access]
+admin = "merchant_read_write"
+storefront = "none"

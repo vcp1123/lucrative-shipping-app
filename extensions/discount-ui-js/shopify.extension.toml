@@ -15,4 +15,6 @@ target = "admin.discount-details.function-settings.render"
 namespace = "$app"
 key = "function-configuration"
 
-
+[[extensions.metafields]]
+namespace = "$app"
+key = "discount-config"
