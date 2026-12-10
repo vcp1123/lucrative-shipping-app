@@ -180,18 +180,6 @@ importers:
         specifier: ^3.2.4
         version: 3.2.7(@types/node@22.20.5)(jiti@2.7.0)(supports-color@7.2.0)(yaml@2.9.1)
 
-  extensions/free-gift-settings:
-    dependencies:
-      '@preact/signals':
-        specifier: ^2.3.x
-        version: 2.11.4(preact@10.29.8)
-      '@shopify/ui-extensions':
-        specifier: ~2026.01.0
-        version: 2026.1.5(@preact/signals@2.11.4(preact@10.29.8))(preact@10.29.8)
-      preact:
-        specifier: ^10.10.x
-        version: 10.29.8
-
 packages:
 
   '@ardatan/relay-compiler@13.0.3':

@@ -28,7 +28,29 @@ export function cartLinesDiscountsGenerateRun(input) {
     )
     .map((line) => ({cartLine: {id: line.id, quantity: 1}}));
 
-  if (targets.length === 0) return {operations: []};
+// Gift not in the cart yet: return a tiny placeholder discount so Shopify
+// accepts the code. The extension then adds the gift, the function re-runs,
+// and from then on only the gift line is discounted.
+if (targets.length === 0) {
+  const firstLine = input.cart.lines[0];
+  if (!firstLine) return {operations: []};
+  return {
+    operations: [
+      {
+        productDiscountsAdd: {
+          candidates: [
+            {
+              message: 'FREE GIFT UNLOCKED',
+              targets: [{cartLine: {id: firstLine.id, quantity: 1}}],
+              value: {percentage: {value: 0.01}},
+            },
+          ],
+          selectionStrategy: ProductDiscountSelectionStrategy.First,
+        },
+      },
+    ],
+  };
+}
 
   return {
     operations: [

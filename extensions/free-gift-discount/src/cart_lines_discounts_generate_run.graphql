@@ -13,10 +13,7 @@ query CartInput {
   }
   discount {
     discountClasses
-    metafield(namespace: "$app", key: "function-configuration") {
-      value
-    }
-    legacyConfig: metafield(namespace: "$app:free-gift", key: "config") {
+    metafield(namespace: "$app:free-gift", key: "config") {
       value
     }
   }
