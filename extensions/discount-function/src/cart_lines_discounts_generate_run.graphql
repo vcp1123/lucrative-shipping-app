@@ -5,6 +5,12 @@ query CartInput {
       attribute(key: "source") {
         value
       }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+        }
+      }
     }
   }
   discount {
